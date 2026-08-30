@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamVault - Minha Central Pessoal</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Ícones Lucide para uma interface moderna -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <!-- TELA DE LOGIN -->
+    <div id="auth-screen" class="auth-container">
+        <div class="auth-card">
+            <h2>StreamVault</h2>
+            <p>Sua central de mídia privada</p>
+            <form id="login-form">
+                <input type="email" id="login-email" placeholder="E-mail" required>
+                <input type="password" id="login-password" placeholder="Senha" required>
+                <button type="submit" class="btn-primary">Entrar</button>
+            </form>
+            <p id="auth-error" class="error-msg"></p>
+        </div>
+    </div>
+
+    <!-- DASHBOARD PRINCIPAL -->
+    <div id="app-screen" class="app-container hidden">
+        
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>StreamVault</h2>
+                <button id="logout-btn" title="Sair"><i data-lucide="log-out"></i></button>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3>Categorias</h3>
+                <button id="btn-open-category-modal" class="btn-secondary">+ Nova Categoria</button>
+                <div id="categories-list" class="categories-tree">
+                    <!-- Renderizado via JS -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 id="current-category-title">Todos os Vídeos</h1>
+                <div class="top-actions">
+                    <button id="btn-open-video-modal" class="btn-primary">+ Adicionar Vídeo</button>
+                </div>
+            </header>
+
+            <div id="videos-grid" class="videos-grid">
+                <!-- Cards dos vídeos inseridos aqui -->
+            </div>
+        </main>
+    </div>
+
+    <!-- BOTÃO FLUTUANTE DE TEMA -->
+    <button id="theme-toggle-btn" class="floating-theme-btn" title="Alternar Tema">
+        <i data-lucide="sun" class="sun-icon"></i>
+        <i data-lucide="moon" class="moon-icon"></i>
+    </button>
+
+    <!-- MODAL DE ADICIONAR VÍDEO -->
+    <div id="video-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Adicionar Nova Mídia</h2>
+            <form id="video-form">
+                <input type="url" id="video-url" placeholder="Cole a URL do vídeo (ex: YouTube)" required>
+                <input type="text" id="video-title" placeholder="Título do Vídeo" required>
+                <input type="url" id="video-thumb" placeholder="URL da Thumbnail (Capa)" required>
+                <select id="video-category-select" required>
+                    <option value="">Selecione uma Categoria</option>
+                </select>
+                <div class="modal-actions">
+                    <button type="button" id="close-video-modal" class="btn-cancel">Cancelar</button>
+                    <button type="submit" class="btn-primary">Salvar Vídeo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL DE CRIAR CATEGORIA -->
+    <div id="category-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Nova Categoria</h2>
+            <form id="category-form">
+                <input type="text" id="category-name" placeholder="Nome da Categoria (ex: Filmes, Estudos)" required>
+                <div class="modal-actions">
+                    <button type="button" id="close-category-modal" class="btn-cancel">Cancelar</button>
+                    <button type="submit" class="btn-primary">Criar Categoria</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL DE PLAYER DE VÍDEO -->
+    <div id="player-modal" class="modal hidden">
+        <div class="player-modal-content">
+            <button id="close-player-modal" class="close-player"><i data-lucide="x"></i></button>
+            <div id="iframe-container" class="iframe-container">
+                <!-- Iframe injetado via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT PRINCIPAL -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
